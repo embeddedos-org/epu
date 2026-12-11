@@ -1,0 +1,12 @@
+{
+  "id": "g3-128",
+  "tier": "Core",
+  "revision": "R0.1",
+  "status": "proposed",
+  "cores": {
+    "cpu": 8,
+    "rt": 8,
+    "dsp": 24,
+    "ai": 88
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "g2-64",
+  "tier": "Core",
+  "revision": "R0.1",
+  "status": "proposed",
+  "cores": {
+    "cpu": 8,
+    "rt": 4,
+    "dsp": 12,
+    "ai": 40
+  }
+}

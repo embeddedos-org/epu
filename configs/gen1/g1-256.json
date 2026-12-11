@@ -1,0 +1,12 @@
+{
+  "id": "g1-256",
+  "tier": "Max",
+  "revision": "R0.1",
+  "status": "proposed",
+  "cores": {
+    "cpu": 16,
+    "rt": 16,
+    "dsp": 64,
+    "ai": 160
+  }
+}
