@@ -4,4 +4,4 @@ Use short branches such as feature/g1-32-memory. Submit related contract, implem
 
 Edit the JSON file for a mix change and update the README matrix. A new target also needs an explicit roadmap entry in tools/profiles.py. Run both checks in the quick start. Keep prior releases accessible using Git tags such as v0.1.0. Record hardware revisions separately from release tags.
 
-Keep generated build outputs, private keys and restricted hardware design files outside Git. Select an open-source license with the project owners before external distribution.
+Keep generated build outputs, private keys and restricted hardware design files outside Git. Contributions are accepted under the repository's MIT license (see [LICENSE](LICENSE)).
