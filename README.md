@@ -1,40 +1,45 @@
 # EPU · Embedded Processing Unit
 
-Proposed home **embeddedos-org/epu** · Architecture revision R0.1
+Architecture planning for the EPU, a proposed heterogeneous processor for EmbeddedOS (EoS) that combines CPU, real-time, DSP and AI cores. Architecture revision R0.1.
 
-One source tree supports four generations and twelve configurations. Start with **g1-32**. The runnable portion checks profile consistency and reports tile counts. Hardware, firmware and simulation directories describe planned work.
+## Status
+
+**Research / planning (R0.1).** No hardware, RTL, simulator, runtime or SDK code exists yet.
+
+What exists and runs today:
+
+- Twelve proposed core-mix profiles (JSON) across four generations.
+- A host-side Python checker (`tools/profiles.py`) that validates those profiles and reports logical tile counts.
+- Four unit tests for the checker, run by GitHub Actions on every push and pull request.
+
+The other directories hold short scope notes that describe planned work. A passing profile check is a structural check only. It provides no timing, area or silicon evidence (see [architecture decisions](docs/architecture/design.md)).
+
+## What it does
+
+- **One tree, many configurations.** Four generations (`gen1` to `gen4`), each with three tiers (Core, Pro, Max), give twelve profiles. Start with **g1-32**.
+- **Core accounting by tile.** CPU, real-time and DSP cores are grouped in tiles of four. AI cores are grouped in tiles of eight. Fixed accelerators, vector lanes and DMA channels do not count as programmable cores.
+- **Profile validation.** `tools/profiles.py` checks that:
+  - exactly the twelve expected profile files exist under `configs/`;
+  - each profile's `id` and `tier` match its roadmap slot;
+  - each profile lists exactly the `cpu`, `rt`, `dsp` and `ai` core classes, each a positive whole number of tiles;
+  - the core counts add up to the roadmap total for that slot.
+- **Reference data path (design only).** The [architecture decisions](docs/architecture/design.md) describe the G1-32 path from board input through DSP feature extraction and bounded AI jobs to a real-time controller that keeps control of physical outputs when AI workers stall.
+
+## Where it fits in EoS
+
+EPU is a hardware research track in EoS (physical hardware layer). It is an optional compute target, not a dependency: EoS products must keep a working path without it. In the EoS design plan, reference boards belong in `eCAD-Hardware-Products`, and EPU software support belongs in `eos` (drivers, real-time control plane) and `eAI` (accelerator delegates, weight management). This is a plan, not something built in this repository.
 
 ## Quick start
 
-From the extracted epu directory, use Python 3.9 or newer. No third-party packages are required.
+Requires Python 3.9 or newer. No third-party packages. Run from the repository root.
 
 ```sh
-python3 tools/profiles.py
-python3 tools/profiles.py g1-32
-python3 -m unittest discover -s verification
+python3 tools/profiles.py                       # validate all 12 profiles, print tile counts
+python3 tools/profiles.py g1-32                 # validate all, print one profile
+python3 -m unittest discover -s verification    # run the checker's unit tests
 ```
 
-## Source map
-
-| Original proposal | Location | Scope |
-|---|---|---|
-| epu | [docs/architecture/](docs/architecture/) | System architecture |
-| epu-isa | [specs/isa/](specs/isa/) | Instruction set |
-| epu-rtl | [hardware/rtl/](hardware/rtl/) | Core and SoC integration |
-| epu-noc | [hardware/noc/](hardware/noc/) | Network on chip |
-| epu-memory | [hardware/memory/](hardware/memory/) | Memory subsystem |
-| epu-ai | [hardware/ai/](hardware/ai/) | AI compute |
-| epu-weights | [software/weights/](software/weights/) | Model packages |
-| epu-runtime | [software/runtime/](software/runtime/) | Execution runtime |
-| epu-sdk | [software/sdk/](software/sdk/) | Developer tools |
-| epu-sim | [sim/](sim/) | Simulation |
-| epu-fpga | [platforms/fpga/](platforms/fpga/) | FPGA prototypes |
-| epu-verification | [verification/](verification/) | Verification |
-| epu-benchmarks | [benchmarks/](benchmarks/) | Measurements |
-| epu-boards | [platforms/boards/](platforms/boards/) | Reference boards |
-| epu-research | [research/](research/) | Research records |
-
-The root README introduces the program. [Architecture decisions](docs/architecture/design.md) govern all modules. The tools directory holds host utilities. The configs directory contains only target data. GitHub Actions runs the same checks for every proposed change.
+Expected output ends with `Validated 12 profiles`, and the unit tests report `Ran 4 tests ... OK`.
 
 ## Proposed programmable cores
 
@@ -53,4 +58,43 @@ The root README introduces the program. [Architecture decisions](docs/architectu
 | [g4-1024](configs/gen4/g4-1024.json) | Pro | 64 | 32 | 192 | 736 | **1024** |
 | [g4-1536](configs/gen4/g4-1536.json) | Max | 96 | 48 | 288 | 1104 | **1536** |
 
-Each JSON profile is authoritative for its mix. The roadmap totals are checked independently. See [contribution and revision rules](CONTRIBUTING.md) before changing the matrix.
+All profiles are marked `"status": "proposed"` at revision R0.1. Each JSON profile is authoritative for its mix. The roadmap totals are kept separately in `tools/profiles.py` and checked against the files. See the [contribution and revision rules](CONTRIBUTING.md) before changing the matrix.
+
+## Repository layout
+
+Each area except `configs/` and `tools/` has a short README describing its planned scope. Unless noted, the area contains no implementation yet.
+
+| Area | Location | Scope | Contents today |
+|---|---|---|---|
+| System architecture | [docs/architecture/](docs/architecture/) | Core accounting, execution domains, interface revisions | [Architecture decisions R0.1](docs/architecture/design.md) |
+| Instruction set | [specs/isa/](specs/isa/) | Base ISA, extensions, exceptions, conformance vectors | Planned |
+| Core and SoC integration | [hardware/rtl/](hardware/rtl/) | Reusable cores, reset logic, top-level wiring | Planned |
+| Network on chip | [hardware/noc/](hardware/noc/) | Endpoints, routing, traffic classes | Planned |
+| Memory subsystem | [hardware/memory/](hardware/memory/) | Local SRAM, shared regions, DMA ownership | Planned |
+| AI compute | [hardware/ai/](hardware/ai/) | Programmable workers, operators, arithmetic | Planned |
+| Model packages | [software/weights/](software/weights/) | Model identity, digest, signature, rollback | Planned |
+| Execution runtime | [software/runtime/](software/runtime/) | Capability discovery, package validation, job dispatch | Planned |
+| Developer tools | [software/sdk/](software/sdk/) | Client bindings, diagnostics, samples | Planned |
+| Simulation | [sim/](sim/) | Topology checks, functional models, trace replay | Planned |
+| FPGA prototypes | [platforms/fpga/](platforms/fpga/) | Constraints, synthesis recipes, reduced tile builds | Planned |
+| Reference boards | [platforms/boards/](platforms/boards/) | Pinouts, boot instructions, board drivers | Planned |
+| Verification | [verification/](verification/) | Profile checks, reference vectors, fault cases | Profile checker unit tests |
+| Measurements | [benchmarks/](benchmarks/) | Latency, bandwidth, energy records | Planned |
+| Research records | [research/](research/) | Public experiments and reproducible results | Planned |
+| Target data | [configs/](configs/) | Profile JSON files only | 12 profiles |
+| Host utilities | [tools/](tools/) | Profile checker | `profiles.py` |
+
+CI is defined in [.github/workflows/profiles.yml](.github/workflows/profiles.yml) and runs `python3 tools/profiles.py` and the unit tests, as in the quick start.
+
+## Documentation
+
+- [Architecture decisions R0.1](docs/architecture/design.md): build dimensions, G1-32 reference path, tile composition, and the evidence required to advance from R0.1 planning to an R1.0 engineering sample.
+- [Contributing](CONTRIBUTING.md): branch naming, how to change a profile or add a target, and what stays out of Git.
+
+## Contributing
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md). In short: change the JSON profile and this README's matrix together, add any new target to the roadmap in `tools/profiles.py`, and run both quick-start checks before opening a pull request. Include the profile ID, revision, affected paths and evidence type in the pull request.
+
+## License
+
+MIT License. Copyright (c) 2026 EmbeddedOS (EoS) Research Foundation. See [LICENSE](LICENSE).
