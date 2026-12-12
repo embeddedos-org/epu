@@ -27,7 +27,7 @@ The other directories hold short scope notes that describe planned work. A passi
 
 ## Where it fits in EoS
 
-EPU is a hardware research track in EoS (physical hardware layer). It is an optional compute target, not a dependency: EoS products must keep a working path without it. In the EoS design plan, reference boards belong in `eCAD-Hardware-Products`, and EPU software support belongs in `eos` (drivers, real-time control plane) and `eAI` (accelerator delegates, weight management). This is a plan, not something built in this repository.
+EPU is a hardware research track in EoS (physical hardware layer). It is an optional compute target, not a dependency: EoS products must keep a working path without it. In the EoS design plan, reference boards belong in `ePhysicalAI-PCB-Hardware-Designs`, and EPU software support belongs in `eos` (drivers, real-time control plane) and `eAI` (accelerator delegates, weight management). This is a plan, not something built in this repository.
 
 ## Quick start
 
