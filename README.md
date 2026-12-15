@@ -84,7 +84,7 @@ Each area except `configs/` and `tools/` has a short README describing its plann
 | Target data | [configs/](configs/) | Profile JSON files only | 12 profiles |
 | Host utilities | [tools/](tools/) | Profile checker | `profiles.py` |
 
-CI is defined in [.github/workflows/profiles.yml](.github/workflows/profiles.yml) and runs `python3 tools/profiles.py` and the unit tests, as in the quick start.
+CI is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) and runs `python3 tools/profiles.py` and the unit tests, as in the quick start.
 
 ## Documentation
 
