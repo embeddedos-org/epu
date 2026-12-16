@@ -17,6 +17,19 @@ At revision R0.1 the repository holds:
 - the R0.1 architecture decisions in [`design.md`](design.md);
 - one-paragraph scope notes for planned areas (`specs/isa/`, `hardware/*/`, `software/*/`, `sim/`, `platforms/*/`, `benchmarks/`, `research/`).
 
+Where the organisation design places epu:
+
+| Design element | Placement | Source |
+| --- | --- | --- |
+| Layer | L1 silicon and physical ("epu and eFPGA research") | [architecture.md §1.2](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/architecture.md) |
+| Product family | EoS Silicon Research (processor and fabric architecture, IP, RTL, verification, prototypes) | architecture.md §1.1 |
+| Catalog cluster | Silicon/RTL/IP/analog/PDK: epu holds RTL and IP; input "requirements, HSI", output "qualified RTL/netlist/bitstream/board" | [component catalog](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/baseline/component-catalog.md) |
+| Register entries naming epu | HW28 (conditional ASIC signoff, X3), HW29 (conditional silicon characterization, X4), V1026 (EPU hypothesis and measured comparison, X1 to X4) | [capability register](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/baseline/capability-register.md) |
+| Gates | Research gates X1 to X4 only; no product gate depends on epu | Hardware reference §12; [glossary](https://github.com/embeddedos-org/.github/blob/master/docs/ecosystem/glossary.md) |
+| Contract | EC04 hardware/software interface, as one of three producers | Contract index |
+
+The full trace, row by row, is in the README section "Design-flow traceability".
+
 ## Out of scope
 
 - Any claim of timing, area, power or silicon behaviour. [`design.md`](design.md) states that "a passing profile check provides no timing, area or silicon evidence".
@@ -54,7 +67,7 @@ There is no hardware, RTL, simulator, runtime or SDK build ([`README.md`](../../
 ## Current state
 
 - Research and planning only, revision R0.1; each profile carries `"status": "proposed"` and `"revision": "R0.1"` (for example [`configs/gen1/g1-32.json`](../../configs/gen1/g1-32.json)).
-- The checker validates file set, identity, tier, core classes, tile multiples and roadmap totals ([`tools/profiles.py`](../../tools/profiles.py), function `validate` and `main`). A local run at 0ce7ee5 printed `Validated 12 profiles` and the tests reported `Ran 4 tests ... OK`.
+- The checker validates file set, identity, tier, core classes, tile multiples and roadmap totals ([`tools/profiles.py`](../../tools/profiles.py), function `validate` and `main`). A local run at 0ce7ee5 (Python 3.15.0) printed `Validated 12 profiles` and the tests reported `Ran 4 tests ... OK`.
 - No release tags and no GitHub releases exist.
 - No ADR directory and no CODEOWNERS file exist.
 
@@ -70,6 +83,7 @@ There is no hardware, RTL, simulator, runtime or SDK build ([`README.md`](../../
 
 | Gap | Evidence | Tracked by |
 | --- | --- | --- |
-| No measured commodity bottleneck or workload trace (X1 baseline, R0.2 modeling) | [`benchmarks/README.md`](../../benchmarks/README.md) and [`research/README.md`](../../research/README.md) are scope notes only; [`design.md`](design.md) revision table | EI13 ([epu#3](https://github.com/embeddedos-org/epu/issues/3)) |
+| Register and roadmap rows for processor RTL work name logical owners rather than epu: HW23 "hardware research", HW24 and HW25 "hardware verification", roadmap X01 to X04 "HW research", "RTL + V&V", "silicon + finance", "silicon + platform"; HW03 (HSI and register-map versioning) omits epu although EC04 lists epu as a producer | Capability register rows HW03, HW23 to HW25; baseline roadmap rows X01 to X04; architecture.md §2 and §4.3 assign processor ISA, cores, RTL and processor verification to epu; contract index EC04 | tracked in [epu#5](https://github.com/embeddedos-org/epu/issues/5) |
+| No measured commodity bottleneck or workload trace (X1 baseline, R0.2 modeling; register V1026) | [`benchmarks/README.md`](../../benchmarks/README.md) and [`research/README.md`](../../research/README.md) are scope notes only; [`design.md`](design.md) revision table | EI13 ([epu#3](https://github.com/embeddedos-org/epu/issues/3)) |
 | README states a Python 3.9 minimum that CI does not exercise | [`README.md`](../../README.md) "Quick start"; [`.github/workflows/profiles.yml`](../../.github/workflows/profiles.yml) uses the runner's default `python3` | [epu#4](https://github.com/embeddedos-org/epu/issues/4) step "Keep README claims consistent with evidence" |
 | The composer inventory describes epu as a `desktop` entry with `testCommand` `echo "No test command defined"`, while epu has a real check command | embeddedos-stack `ecosystem.json` epu entry (checked in a local checkout at bf799e0); [`README.md`](../../README.md) "Quick start" | EI01 ([embeddedos-stack#66](https://github.com/embeddedos-org/embeddedos-stack/issues/66)), OD-1 |
