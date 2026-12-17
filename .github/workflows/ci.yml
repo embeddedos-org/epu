@@ -12,7 +12,8 @@ name: EPU profiles
 # maintainer or a trusted review bot (see reusable-approval-gate.yml in
 # embeddedos-org/.github); the approval itself (pull_request_review) then
 # starts the CI/CD jobs, and later pushes to an approved pull request run them
-# again. Pushes are not gated.
+# again. Dismissing a review re-evaluates the gate for the same reason.
+# Pushes are not gated.
 #
 # Branch pushes run only on master; a feature branch is checked through its
 # pull request. Before, this workflow ran on a push to any branch, so a push
@@ -25,7 +26,9 @@ on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
   pull_request_review:
-    types: [submitted]
+    # 'dismissed' matters: dismissing a changes-requested review can leave a
+    # qualifying approval in place, and no other event would re-evaluate it.
+    types: [submitted, dismissed]
   # Lets a maintainer start CI/CD by hand (gh workflow run ci.yml --ref <branch>).
   workflow_dispatch:
 
@@ -42,7 +45,14 @@ jobs:
   # CI/CD gate: 'true' for every non-pull-request event, and for a pull
   # request with an approving review.
   approval:
-    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    # On a dismissal review.state is 'dismissed', so the approved-only test
+    # would skip this job and take every job that needs it. The gate re-reads
+    # the pull request's reviews live, so dismissing the last approval still
+    # yields approved=false and the gated jobs still skip.
+    if: >-
+      github.event_name != 'pull_request_review'
+      || github.event.review.state == 'approved'
+      || github.event.action == 'dismissed'
     # The gate reads the pull request's reviews; a called workflow cannot
     # have more permissions than its caller grants.
     permissions:
