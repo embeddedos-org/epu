@@ -1,0 +1,5 @@
+# Workflow files are limited by governance/workflows.json in embeddedos-org/.github.
+# This file REQUESTS a review from the owner on changes to them. master has no
+# branch protection and no ruleset, so that request is not enforced as a merge
+# requirement; the ci.yml approval gate only decides when CI/CD runs.
+/.github/workflows/  @srpatcha
