@@ -30,9 +30,12 @@ def main():
         for tier, total in zip(("Core","Pro","Max"), row):
             name = f"g{gen}-{total}"
             expected[ROOT / "configs" / f"gen{gen}" / f"{name}.json"] = (name,tier,total)
-    diff = set((ROOT / "configs").rglob("*.json")) ^ set(expected)
-    if diff:
-        parser.error(f"missing or unexpected profiles {diff}")
+    found = set((ROOT / "configs").rglob("*.json"))
+    problems = [f"{label} {path.relative_to(ROOT).as_posix()}"
+                for label, paths in (("missing", set(expected) - found), ("unexpected", found - set(expected)))
+                for path in sorted(paths)]
+    if problems:
+        parser.error(", ".join(problems))
     if args.profile and args.profile not in [p.stem for p in expected]:
         parser.error("unknown profile")
     for path, (name,tier,total) in expected.items():
