@@ -22,6 +22,18 @@ class Profiles(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check()
 
+    def test_invalid_core_classes(self):
+        cores = self.data["cores"]
+        for value in (None, [], {**cores, "gpu": 4}, {k: cores[k] for k in ("cpu", "rt", "dsp")}):
+            with self.subTest(cores=value), self.assertRaisesRegex(ValueError, "core classes"):
+                validate({**self.data, "cores": value}, "g1-32", "Core", 32)
+
+    def test_invalid_count(self):
+        for value in (0, -4, 4.0, "4", True, None):
+            cores = {**self.data["cores"], "cpu": value}
+            with self.subTest(cpu=value), self.assertRaisesRegex(ValueError, "cpu tile allocation"):
+                validate({**self.data, "cores": cores}, "g1-32", "Core", 32)
+
     def test_wrong_generation(self):
         self.data["id"] = "g2-32"
         with self.assertRaises(ValueError):
