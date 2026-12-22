@@ -5,6 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ROADMAP = [(32,128,256), (64,256,384), (128,512,768), (256,1024,1536)]
+FIELDS = {"id", "tier", "revision", "status", "cores"}
 TILES = dict(cpu=4, rt=4, dsp=4, ai=8)
 
 def validate(data, name, tier, total):
@@ -13,6 +14,9 @@ def validate(data, name, tier, total):
     cores = data.get("cores")
     if not isinstance(cores, dict) or cores.keys() != TILES.keys():
         raise ValueError(f"{name} invalid core classes")
+    unknown = sorted(data.keys() - FIELDS)
+    if unknown:
+        raise ValueError(f"{name} unknown fields {unknown}")
     for key, size in TILES.items():
         count = cores[key]
         if type(count) is not int or count <= 0 or count % size:

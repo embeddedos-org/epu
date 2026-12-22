@@ -17,6 +17,11 @@ class Profiles(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.check()
 
+    def test_unknown_field(self):
+        self.data["revison"] = "R0.1"
+        with self.assertRaisesRegex(ValueError, "revison"):
+            self.check()
+
     def test_partial_tile_with_correct_total(self):
         self.data["cores"].update(cpu=5, rt=3)
         with self.assertRaises(ValueError):
