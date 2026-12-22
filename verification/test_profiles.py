@@ -26,3 +26,8 @@ class Profiles(unittest.TestCase):
         self.data["id"] = "g2-32"
         with self.assertRaises(ValueError):
             self.check()
+
+    def test_wrong_revision_or_status(self):
+        for key, value in (("revision", "R9.9"), ("status", "silicon-proven")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate({**self.data, key: value}, "g1-32", "Core", 32)

@@ -6,10 +6,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ROADMAP = [(32,128,256), (64,256,384), (128,512,768), (256,1024,1536)]
 TILES = dict(cpu=4, rt=4, dsp=4, ai=8)
+REVISION = "R0.1"
+STATUS = "proposed"
 
 def validate(data, name, tier, total):
     if data.get("id") != name or data.get("tier") != tier:
         raise ValueError(f"{name} identity or tier mismatch")
+    if data.get("revision") != REVISION or data.get("status") != STATUS:
+        raise ValueError(f"{name} must be {STATUS!r} at revision {REVISION}")
     cores = data.get("cores")
     if not isinstance(cores, dict) or cores.keys() != TILES.keys():
         raise ValueError(f"{name} invalid core classes")
