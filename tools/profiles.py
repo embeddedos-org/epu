@@ -16,9 +16,9 @@ def validate(data, name, tier, total):
     for key, size in TILES.items():
         count = cores[key]
         if type(count) is not int or count <= 0 or count % size:
-            raise ValueError(f"{name} invalid {key} tile allocation")
+            raise ValueError(f"{name} invalid {key} tile allocation: {count!r} is not a positive multiple of {size}")
     if sum(cores.values()) != total:
-        raise ValueError(f"{name} expected {total} cores")
+        raise ValueError(f"{name} expected {total} cores, found {sum(cores.values())}")
     return {key: cores[key] // size for key, size in TILES.items()}
 
 def main():
