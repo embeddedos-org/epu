@@ -34,7 +34,7 @@ def main():
     if diff:
         parser.error(f"missing or unexpected profiles {diff}")
     if args.profile and args.profile not in [p.stem for p in expected]:
-        parser.error("unknown profile")
+        parser.error(f"unknown profile {args.profile!r}; choose from {', '.join(p.stem for p in expected)}")
     for path, (name,tier,total) in expected.items():
         data = json.loads(path.read_text())
         tiles = validate(data,name,tier,total)
