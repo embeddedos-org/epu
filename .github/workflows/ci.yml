@@ -70,8 +70,16 @@ jobs:
   validate:
     needs: approval
     if: needs.approval.outputs.approved == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest version the README supports, and the current release.
+        python-version: ["3.9", "3.x"]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
       - run: python3 tools/profiles.py
       - run: python3 -m unittest discover -s verification
