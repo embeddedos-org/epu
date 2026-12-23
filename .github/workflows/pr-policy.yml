@@ -1,0 +1,45 @@
+# Org pull-request policy: every human-authored pull request closes an issue in
+# this repository. Same caller as eSkill-Pilot. The policy runs from
+# embeddedos-org/.github, pinned by SHA, so a pull request cannot change how it
+# is graded; it can edit this file, so review changes to it.
+#
+# This checks pull-request metadata only and runs no code from the pull request,
+# so it does not wait for the approval gate in ci.yml.
+#
+# Plain `pull_request`: GitHub blocks `pull_request_target` by default in public
+# repositories since 2026-12-02 (embeddedos-org/.github#29).
+name: PR policy
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize]
+
+concurrency:
+  group: linked-issue-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+
+jobs:
+  policy:
+    uses: embeddedos-org/.github/.github/workflows/linked-issue-policy.yml@d676ddede88f34bbf861e553207a7963471d5363
+    with:
+      policy_ref: d676ddede88f34bbf861e553207a7963471d5363
+
+  # Stable check name that a ruleset can require.
+  linked-issue-gate:
+    name: Linked Issue Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    needs: [policy]
+    if: ${{ !cancelled() && github.event.pull_request.state == 'open' }}
+    steps:
+      - name: The linked-issue policy must have succeeded
+        env:
+          RESULT: ${{ needs.policy.result }}
+        run: |
+          echo "policy: $RESULT"
+          test "$RESULT" = success
