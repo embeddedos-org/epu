@@ -72,12 +72,12 @@ Each area except `configs/` and `tools/` has a short README describing its plann
 | Network on chip | [hardware/noc/](hardware/noc/) | Endpoints, routing, traffic classes | Planned |
 | Memory subsystem | [hardware/memory/](hardware/memory/) | Local SRAM, shared regions, DMA ownership | Planned |
 | AI compute | [hardware/ai/](hardware/ai/) | Programmable workers, operators, arithmetic | Planned |
-| Model packages | [software/weights/](software/weights/) | Model identity, digest, signature, rollback | Planned |
+| Model packages | [software/weights/](software/weights/) | EPU requirements for model packages (managed in `eAI`) | Planned |
 | Execution runtime | [software/runtime/](software/runtime/) | Capability discovery, package validation, job dispatch | Planned |
 | Developer tools | [software/sdk/](software/sdk/) | Client bindings, diagnostics, samples | Planned |
 | Simulation | [sim/](sim/) | Topology checks, functional models, trace replay | Planned |
 | FPGA prototypes | [platforms/fpga/](platforms/fpga/) | Constraints, synthesis recipes, reduced tile builds | Planned |
-| Reference boards | [platforms/boards/](platforms/boards/) | Pinouts, boot instructions, board drivers | Planned |
+| Reference boards | [platforms/boards/](platforms/boards/) | Boards used in EPU experiments (designs live in `ePhysicalAI-PCB-Hardware-Designs`) | Planned |
 | Verification | [verification/](verification/) | Profile checks, reference vectors, fault cases | Profile checker unit tests |
 | Measurements | [benchmarks/](benchmarks/) | Latency, bandwidth, energy records | Planned |
 | Research records | [research/](research/) | Public experiments and reproducible results | Planned |
