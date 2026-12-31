@@ -29,6 +29,12 @@ def validate(data, name, tier, total):
         raise ValueError(f"{name} expected {total} cores, found {sum(cores.values())}")
     return {key: cores[key] // size for key, size in TILES.items()}
 
+def unique_keys(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError(f"duplicate key in {[key for key, _ in pairs]}")
+    return data
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", nargs="?")
@@ -47,7 +53,7 @@ def main():
     if args.profile and args.profile not in [p.stem for p in expected]:
         parser.error(f"unknown profile {args.profile!r}; choose from {', '.join(p.stem for p in expected)}")
     for path, (name,tier,total) in expected.items():
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(), object_pairs_hook=unique_keys)
         tiles = validate(data,name,tier,total)
         if not args.profile or args.profile == name:
             print(name, tier, total, "cores | tiles", tiles)
