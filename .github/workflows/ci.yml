@@ -71,6 +71,7 @@ jobs:
     needs: approval
     if: needs.approval.outputs.approved == 'true'
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/profiles.py
