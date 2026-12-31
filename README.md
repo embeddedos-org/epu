@@ -10,7 +10,7 @@ What exists and runs today:
 
 - Twelve proposed core-mix profiles (JSON) across four generations.
 - A host-side Python checker (`tools/profiles.py`) that validates those profiles and reports logical tile counts.
-- Four unit tests for the checker, run by GitHub Actions on every push and pull request.
+- Unit tests for the checker. GitHub Actions runs the checker and its tests on pushes to `master` and on tags, and on a pull request once it has an approving review.
 
 The other directories hold short scope notes that describe planned work. A passing profile check is a structural check only. It provides no timing, area or silicon evidence (see [architecture decisions](docs/architecture/design.md)).
 
@@ -39,7 +39,7 @@ python3 tools/profiles.py g1-32                 # validate all, print one profil
 python3 -m unittest discover -s verification    # run the checker's unit tests
 ```
 
-Expected output ends with `Validated 12 profiles`, and the unit tests report `Ran 4 tests ... OK`.
+Expected output ends with `Validated 12 profiles`, and the unit test output ends with `OK`.
 
 ## Proposed programmable cores
 
