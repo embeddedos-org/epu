@@ -12,6 +12,14 @@ class Profiles(unittest.TestCase):
     def test_reference(self):
         self.assertEqual(self.check(), dict(cpu=1,rt=1,dsp=2,ai=2))
 
+    def test_messages_show_the_count(self):
+        self.data["cores"]["ai"] = 24
+        with self.assertRaisesRegex(ValueError, "expected 32 cores, found 40"):
+            self.check()
+        self.data["cores"]["ai"] = 12
+        with self.assertRaisesRegex(ValueError, "12 is not a positive multiple of 8"):
+            self.check()
+
     def test_wrong_total(self):
         self.data["cores"]["ai"] += 8
         with self.assertRaises(ValueError):
