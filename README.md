@@ -20,7 +20,7 @@ The other directories hold short scope notes that describe planned work. A passi
 - **Core accounting by tile.** CPU, real-time and DSP cores are grouped in tiles of four. AI cores are grouped in tiles of eight. Fixed accelerators, vector lanes and DMA channels do not count as programmable cores.
 - **Profile validation.** `tools/profiles.py` checks that:
   - exactly the twelve expected profile files exist under `configs/`;
-  - each profile's `id` and `tier` match its roadmap slot;
+  - each profile's `id` and `tier` match its roadmap slot, and its `revision` and `status` are `R0.1` and `proposed`;
   - each profile lists exactly the `cpu`, `rt`, `dsp` and `ai` core classes, each a positive whole number of tiles;
   - the core counts add up to the roadmap total for that slot;
   - no profile has a field other than `id`, `tier`, `revision`, `status` and `cores`.
