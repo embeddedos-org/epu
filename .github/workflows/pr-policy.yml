@@ -25,9 +25,9 @@ permissions:
 
 jobs:
   policy:
-    uses: embeddedos-org/.github/.github/workflows/linked-issue-policy.yml@d676ddede88f34bbf861e553207a7963471d5363
+    uses: embeddedos-org/.github/.github/workflows/linked-issue-policy.yml@e192ef1d023efbf0278f3635b0d13b9d241eb02d
     with:
-      policy_ref: d676ddede88f34bbf861e553207a7963471d5363
+      policy_ref: e192ef1d023efbf0278f3635b0d13b9d241eb02d
 
   # Stable check name that a ruleset can require.
   linked-issue-gate:
