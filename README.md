@@ -10,7 +10,7 @@ What exists and runs today:
 
 - Twelve proposed core-mix profiles (JSON) across four generations.
 - A host-side Python checker (`tools/profiles.py`) that validates those profiles and reports logical tile counts.
-- Four unit tests for the checker, run by GitHub Actions on every push and pull request.
+- Unit tests for the checker. GitHub Actions runs the checker and its tests on pushes to `master` and on tags, and on a pull request once it has an approving review.
 
 The other directories hold short scope notes that describe planned work. A passing profile check is a structural check only. It provides no timing, area or silicon evidence (see [architecture decisions](docs/architecture/design.md)).
 
@@ -20,9 +20,10 @@ The other directories hold short scope notes that describe planned work. A passi
 - **Core accounting by tile.** CPU, real-time and DSP cores are grouped in tiles of four. AI cores are grouped in tiles of eight. Fixed accelerators, vector lanes and DMA channels do not count as programmable cores.
 - **Profile validation.** `tools/profiles.py` checks that:
   - exactly the twelve expected profile files exist under `configs/`;
-  - each profile's `id` and `tier` match its roadmap slot;
+  - each profile's `id` and `tier` match its roadmap slot, and its `revision` and `status` are `R0.1` and `proposed`;
   - each profile lists exactly the `cpu`, `rt`, `dsp` and `ai` core classes, each a positive whole number of tiles;
-  - the core counts add up to the roadmap total for that slot.
+  - the core counts add up to the roadmap total for that slot;
+  - no profile has a field other than `id`, `tier`, `revision`, `status` and `cores`.
 - **Reference data path (design only).** The [architecture decisions](docs/architecture/design.md) describe the G1-32 path from board input through DSP feature extraction and bounded AI jobs to a real-time controller that keeps control of physical outputs when AI workers stall.
 
 ## Where it fits in EoS
@@ -39,7 +40,7 @@ python3 tools/profiles.py g1-32                 # validate all, print one profil
 python3 -m unittest discover -s verification    # run the checker's unit tests
 ```
 
-Expected output ends with `Validated 12 profiles`, and the unit tests report `Ran 4 tests ... OK`.
+Expected output ends with `Validated 12 profiles`, and the unit test output ends with `OK`.
 
 ## Proposed programmable cores
 
@@ -72,12 +73,12 @@ Each area except `configs/` and `tools/` has a short README describing its plann
 | Network on chip | [hardware/noc/](hardware/noc/) | Endpoints, routing, traffic classes | Planned |
 | Memory subsystem | [hardware/memory/](hardware/memory/) | Local SRAM, shared regions, DMA ownership | Planned |
 | AI compute | [hardware/ai/](hardware/ai/) | Programmable workers, operators, arithmetic | Planned |
-| Model packages | [software/weights/](software/weights/) | Model identity, digest, signature, rollback | Planned |
+| Model packages | [software/weights/](software/weights/) | EPU requirements for model packages (managed in `eAI`) | Planned |
 | Execution runtime | [software/runtime/](software/runtime/) | Capability discovery, package validation, job dispatch | Planned |
 | Developer tools | [software/sdk/](software/sdk/) | Client bindings, diagnostics, samples | Planned |
 | Simulation | [sim/](sim/) | Topology checks, functional models, trace replay | Planned |
 | FPGA prototypes | [platforms/fpga/](platforms/fpga/) | Constraints, synthesis recipes, reduced tile builds | Planned |
-| Reference boards | [platforms/boards/](platforms/boards/) | Pinouts, boot instructions, board drivers | Planned |
+| Reference boards | [platforms/boards/](platforms/boards/) | Boards used in EPU experiments (designs live in `ePhysicalAI-PCB-Hardware-Designs`) | Planned |
 | Verification | [verification/](verification/) | Profile checks, reference vectors, fault cases | Profile checker unit tests |
 | Measurements | [benchmarks/](benchmarks/) | Latency, bandwidth, energy records | Planned |
 | Research records | [research/](research/) | Public experiments and reproducible results | Planned |
@@ -89,6 +90,7 @@ CI is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) and runs `
 ## Documentation
 
 - [Architecture decisions R0.1](docs/architecture/design.md): build dimensions, G1-32 reference path, tile composition, and the evidence required to advance from R0.1 planning to an R1.0 engineering sample.
+- [Profile format](specs/profile-format.md): the fields of a profile JSON file.
 - [Contributing](CONTRIBUTING.md): branch naming, how to change a profile or add a target, and what stays out of Git.
 
 ## Contributing
