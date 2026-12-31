@@ -22,7 +22,8 @@ The other directories hold short scope notes that describe planned work. A passi
   - exactly the twelve expected profile files exist under `configs/`;
   - each profile's `id` and `tier` match its roadmap slot;
   - each profile lists exactly the `cpu`, `rt`, `dsp` and `ai` core classes, each a positive whole number of tiles;
-  - the core counts add up to the roadmap total for that slot.
+  - the core counts add up to the roadmap total for that slot;
+  - no profile has a field other than `id`, `tier`, `revision`, `status` and `cores`.
 - **Reference data path (design only).** The [architecture decisions](docs/architecture/design.md) describe the G1-32 path from board input through DSP feature extraction and bounded AI jobs to a real-time controller that keeps control of physical outputs when AI workers stall.
 
 ## Where it fits in EoS
