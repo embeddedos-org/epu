@@ -74,8 +74,16 @@ jobs:
       fail-fast: false
       matrix:
         # The oldest version the README supports, and the current release.
-        python-version: ["3.9", "3.x"]
-    runs-on: ubuntu-latest
+        # The 3.9 leg is pinned to ubuntu-24.04: ubuntu-latest has moved to
+        # Ubuntu 26.04, for which actions/setup-python publishes no Python
+        # 3.9 build, so setup fails before any check runs. 3.x stays on
+        # ubuntu-latest so current-release coverage tracks the newest image.
+        include:
+          - python-version: "3.9"
+            os: ubuntu-24.04
+          - python-version: "3.x"
+            os: ubuntu-latest
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
