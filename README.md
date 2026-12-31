@@ -89,6 +89,7 @@ CI is defined in [.github/workflows/ci.yml](.github/workflows/ci.yml) and runs `
 ## Documentation
 
 - [Architecture decisions R0.1](docs/architecture/design.md): build dimensions, G1-32 reference path, tile composition, and the evidence required to advance from R0.1 planning to an R1.0 engineering sample.
+- [Profile format](specs/profile-format.md): the fields of a profile JSON file.
 - [Contributing](CONTRIBUTING.md): branch naming, how to change a profile or add a target, and what stays out of Git.
 
 ## Contributing
