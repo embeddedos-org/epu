@@ -11,6 +11,8 @@ REVISION = "R0.1"
 STATUS = "proposed"
 
 def validate(data, name, tier, total):
+    if not isinstance(data, dict):
+        raise ValueError(f"{name} is not a JSON object")
     if data.get("id") != name or data.get("tier") != tier:
         raise ValueError(f"{name} identity or tier mismatch")
     if data.get("revision") != REVISION or data.get("status") != STATUS:
@@ -40,6 +42,7 @@ def main():
     parser.add_argument("profile", nargs="?")
     args = parser.parse_args()
     expected = {}
+    failures = []
     for gen, row in enumerate(ROADMAP, 1):
         for tier, total in zip(("Core","Pro","Max"), row):
             name = f"g{gen}-{total}"
@@ -53,10 +56,16 @@ def main():
     if args.profile and args.profile not in [p.stem for p in expected]:
         parser.error(f"unknown profile {args.profile!r}; choose from {', '.join(p.stem for p in expected)}")
     for path, (name,tier,total) in expected.items():
-        data = json.loads(path.read_text(), object_pairs_hook=unique_keys)
-        tiles = validate(data,name,tier,total)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+            tiles = validate(data,name,tier,total)
+        except ValueError as error:  # includes JSON and UTF-8 decoding errors
+            failures.append(f"{path.relative_to(ROOT).as_posix()}: {error}")
+            continue
         if not args.profile or args.profile == name:
             print(name, tier, total, "cores | tiles", tiles)
+    if failures:
+        parser.exit(1, "\n".join(failures) + "\n")
     print(f"Validated {len(expected)} profiles")
 
 if __name__ == "__main__":
