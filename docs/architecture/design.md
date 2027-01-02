@@ -21,7 +21,7 @@ Shared contracts belong in specs/. Hardware and simulation consume the same cont
 ## Revisions and evidence
 
 | Stage | Evidence required to advance |
-|---|---|
+| --- | --- |
 | R0.1 planning | Twelve profiles pass structural checks. |
 | R0.2 modeling | Record workload traces and compare latency and bandwidth for alternative mixes. |
 | R0.3 functional | Replay the same inputs through a reference model and simulator. |
